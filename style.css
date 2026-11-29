@@ -268,3 +268,7 @@ img { max-width: 100%; height: auto; }
 
 .dl dd .role{font-weight:700;font-size:1.04rem;display:inline-block;margin-bottom:.25rem}
 .dl dd{line-height:1.7}
+
+.dl dd ul.bul{list-style:disc;margin:.2rem 0 .3rem;padding-left:1.25rem}
+.dl dd ul.bul li{margin:.25rem 0;line-height:1.7}
+.dl dd ul.bul li::marker{color:var(--blue)}
