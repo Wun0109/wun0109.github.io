@@ -1,0 +1,261 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>YouTube 串流播放 × OpenCV | Wun Pan</title><meta name="robots" content="noindex, nofollow"><meta name="description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:type" content="website"><meta property="og:title" content="YouTube 串流播放 × OpenCV | Wun Pan"><meta property="og:description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:url" content="https://wun0109.github.io/pages/AI013_CV_YT.html"><meta property="og:image" content="https://wun0109.github.io/images/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5bd8'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+
+  <!-- Tabler Icons -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.17.0/dist/tabler-icons.min.css">
+
+  <!-- 首頁共用樣式 -->
+  <link rel="stylesheet" href="../style.css">
+
+</head>
+
+<body>
+
+  <!-- 導覽列：與首頁完全一致 -->
+  <header>
+
+    <a class="brand" href="../index.html#top">
+      Wun Pan
+    </a>
+
+    <nav>
+      <a href="../index.html#about">
+        <i class="ti ti-user" aria-hidden="true"></i>關於
+      </a>
+
+      <a href="../index.html#experience">
+        <i class="ti ti-briefcase" aria-hidden="true"></i>經歷
+      </a>
+
+      <a href="../index.html#projects">
+        <i class="ti ti-folder" aria-hidden="true"></i>作品
+      </a>
+
+      <a href="../index.html#more">
+        <i class="ti ti-code" aria-hidden="true"></i>延伸
+      </a>
+
+      <a href="../index.html#contact">
+        <i class="ti ti-mail" aria-hidden="true"></i>聯絡
+      </a>
+    </nav>
+
+  </header>
+
+
+  <main id="top" class="project-main">
+
+    <!-- 作品標題 -->
+    <div class="panel project-hero">
+
+      <p class="project-eyebrow">
+        PROGRAMMING PROJECT / AI013
+      </p>
+
+      <h1 class="project-title">
+        YouTube 串流播放 × OpenCV
+      </h1>
+
+      <p class="project-description">
+        結合 yt_dlp 與 OpenCV，將 YouTube 網路影片轉換為即時影像來源，
+        展示串流擷取與影像處理的基礎應用。
+      </p>
+
+      <div class="actions">
+        <a class="btn" href="code.html">
+          <i class="ti ti-arrow-left"></i>
+          返回程式作品
+        </a>
+      </div>
+
+    </div>
+
+
+    <!-- 專案資訊 -->
+    <section class="project-section">
+
+      <h2>
+        <i class="ti ti-info-circle" aria-hidden="true"></i>
+        專案資訊
+      </h2>
+
+      <div class="project-meta">
+
+        <div class="project-meta-item">
+          <b>
+            <i class="ti ti-tool"></i>
+            技術工具
+          </b>
+          <span>Python、OpenCV、yt_dlp</span>
+        </div>
+
+        <div class="project-meta-item">
+          <b>
+            <i class="ti ti-target"></i>
+            應用情境
+          </b>
+          <span>遠端監控、影像資料集建構、教學演示</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- 功能簡介 -->
+    <section class="project-section">
+
+      <h2>
+        <i class="ti ti-file-description" aria-hidden="true"></i>
+        功能簡介
+      </h2>
+
+      <p>
+        這個專案展示如何結合 yt_dlp 與 OpenCV，
+        擷取 YouTube 串流影片並進行即時顯示。
+        透過這種整合，使用者能將網路影片視為即時影像來源，
+        進一步應用於 AI 模型訓練或影像分析。
+      </p>
+
+    </section>
+
+
+    <!-- 介面截圖 -->
+    <section class="project-section">
+
+      <h2>
+        <i class="ti ti-photo" aria-hidden="true"></i>
+        介面截圖
+      </h2>
+
+      <figure class="project-image">
+
+        <img
+          src="../images/youtube_demo.png"
+          alt="YouTube 串流播放畫面"
+          loading="lazy"
+        >
+
+        <figcaption>
+          YouTube 影片透過 OpenCV 進行即時串流播放
+        </figcaption>
+
+      </figure>
+
+    </section>
+
+
+    <!-- 程式碼片段 -->
+    <section class="project-section">
+
+      <h2>
+        <i class="ti ti-code" aria-hidden="true"></i>
+        程式碼片段
+      </h2>
+
+      <div class="project-code">
+
+        <button
+          class="btn project-copy"
+          type="button"
+          onclick="copyCode(this)"
+        >
+          <i class="ti ti-copy"></i>
+          複製
+        </button>
+
+        <details open>
+
+          <summary>
+            AI013｜直接串流播放 YouTube 影片
+          </summary>
+
+          <pre><code>import cv2
+import yt_dlp
+
+video_url = "https://www.youtube.com/watch?v=z_fY1pj1VBw"
+
+ydl_opts = {'format': 'best', 'quiet': True}
+
+with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+    info_dict = ydl.extract_info(video_url, download=False)
+
+stream_url = info_dict['url']
+cap = cv2.VideoCapture(stream_url)
+
+while cap.isOpened():
+    ret, frame = cap.read()
+    frame = cv2.resize(frame, (960, 540))
+    cv2.imshow('Stream', frame)
+
+    if cv2.waitKey(1) & 0xFF == 27:
+        break
+
+cap.release()
+cv2.destroyAllWindows()</code></pre>
+
+        </details>
+
+      </div>
+
+    </section>
+
+
+    <!-- 返回作品集 -->
+    <div class="project-footer">
+
+      <a class="btn" href="code.html">
+        <i class="ti ti-arrow-left"></i>
+        回到程式作品總覽
+      </a>
+
+    </div>
+
+  </main>
+
+
+  <footer>
+    © 2026 Wun Pan
+  </footer>
+
+
+  <!-- 複製程式碼功能 -->
+  <script>
+
+    function copyCode(button) {
+
+      const codeBlock = button.parentElement.querySelector('code');
+      const text = codeBlock.innerText;
+
+      navigator.clipboard.writeText(text).then(() => {
+
+        button.innerHTML =
+          '<i class="ti ti-check"></i> 已複製';
+
+        setTimeout(() => {
+
+          button.innerHTML =
+            '<i class="ti ti-copy"></i> 複製';
+
+        }, 1500);
+
+      }).catch(() => {
+
+        alert('複製失敗，請手動選取程式碼。');
+
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>

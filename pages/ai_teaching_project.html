@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AI 教學模擬器 | Wun Pan</title><meta name="robots" content="noindex, nofollow"><meta name="description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:type" content="website"><meta property="og:title" content="AI 教學模擬器 | Wun Pan"><meta property="og:description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:url" content="https://wun0109.github.io/pages/ai_teaching_project.html"><meta property="og:image" content="https://wun0109.github.io/images/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5bd8'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.17.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="../style.css">
+</head>
+<body>
+  <header>
+    <a class="brand" href="code.html"><i class="ti ti-arrow-left" aria-hidden="true"></i> 程式應用</a>
+    <a class="back" href="../index.html">Wun Pan</a>
+  </header>
+
+  <main class="project-main">
+    <div class="panel project-hero">
+      <p class="project-eyebrow">獨立專題｜概念原型</p>
+      <h1 class="project-title">AI 教學模擬器</h1>
+      <p class="project-description">從泰北志工教學經驗出發的概念原型：目前可以體驗語音輸入、學生表情切換與基本教學建議，其餘功能是規劃中的方向。</p>
+      <div class="project-meta">
+        <div class="project-meta-item"><b>技術工具</b><span>瀏覽器語音辨識 API、JavaScript</span></div>
+        <div class="project-meta-item"><b>應用情境</b><span>志工教師出發前的教學情境模擬練習</span></div>
+      </div>
+    </div>
+
+    <section class="project-section">
+      <h2><i class="ti ti-bulb" aria-hidden="true"></i>專案動機與教學現場</h2>
+      <p>本專案靈感來自我曾於泰北國小擔任志工教師的經驗。</p>
+      <p>當時觀察到學生常因語言隔閡、害羞，或教師準備不足而缺乏有效互動。</p>
+      <p>為了幫助未受訓的志工教師在出發前就能模擬練習，我設計這套整合 AI 的教學模擬器。</p>
+      <p>我也是第一次擔任老師，沒有教學經驗，所以想用情境假設的方式，看看自己面對學生反應時的處理能力。</p>
+      <figure class="project-image">
+        <img src="../images/my_teaching_photo1.PNG" alt="教學照片1">
+      </figure>
+      <figure class="project-image">
+        <img src="../images/my_teaching_photo2.PNG" alt="教學照片2">
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2><i class="ti ti-puzzle" aria-hidden="true"></i>功能模組介紹</h2>
+      <div class="project-grid">
+        <div class="project-card"><h3><i class="ti ti-microphone" aria-hidden="true"></i> 語音輸入模組</h3><p>結合瀏覽器語音辨識 API，自然捕捉教師語句進入互動流程。</p></div>
+        <div class="project-card"><h3><i class="ti ti-mood-smile" aria-hidden="true"></i> 學生反應模擬</h3><p>透過圖片切換模擬學生理解、困惑與驚訝的整體表情反應。</p></div>
+        <div class="project-card"><h3><i class="ti ti-message-circle" aria-hidden="true"></i> 教學建議與語氣分析</h3><p>根據語句特徵與語氣關鍵詞提供基本教學建議，未來可整合 LLM。</p></div>
+      </div>
+    </section>
+
+    <section class="project-section">
+      <h2><i class="ti ti-plant" aria-hidden="true"></i>期待發展方向</h2>
+      <p>以下功能目前尚未實作，預計作為後續擴充方向，讓模擬器更具 AI 智能與實用價值。</p>
+      <p><strong>表情自動分析（MediaPipe）</strong>：透過整合 MediaPipe 臉部特徵點偵測模組，將可即時讀取學生表情狀態，替代圖片模擬，提升互動真實性與反饋即時性。</p>
+      <p><strong>LLM 智能教學語句回應</strong>：預計導入大型語言模型（如 ChatGPT 或 Gemma），提供語意理解與語氣建議回饋，強化語言表達與教學策略精煉。</p>
+      <p><strong>語調語速統計與教師成長分析</strong>：記錄每次語音輸入的長度、語速與鼓勵型用詞比例，建立教師成長曲線，支援自我教學反思與成效評估。</p>
+    </section>
+
+    <section class="project-section">
+      <h2><i class="ti ti-player-play" aria-hidden="true"></i>模擬器展示區</h2>
+      <p>本模擬器為「語音輸入 × 學生反應模擬 × 教學建議分析」的整合展示版本，透過說一句話，即可體驗整體互動流程。</p>
+      <p><strong>使用說明</strong></p>
+      <p>Step 1：點下方開始語音按鈕，對畫面說出一段教學語句。</p>
+      <p>Step 2：觀察畫面中學生模擬圖像隨之切換（表情變化）。</p>
+      <p>Step 3：下方即時顯示 AI 回饋語氣建議與語句分析。</p>
+      <img id="classroom" class="sim-image" src="../images/classroom_neutral.jpg" alt="模擬教室畫面">
+      <div class="sim-actions"><button class="btn" type="button" id="start-speech"><i class="ti ti-microphone" aria-hidden="true"></i>開始語音輸入</button></div>
+      <div id="feedback" class="sim-feedback" aria-live="polite">請對畫面說一句教學語句，系統將自動模擬學生反應並給予語氣建議。</div>
+    </section>
+
+    <p class="back">學生模擬表情圖片素材取自 <a href="https://www.freepik.com/" target="_blank" rel="noopener">Freepik</a>，僅供教學示意使用。</p>
+    <div class="project-footer"><a class="btn" href="code.html"><i class="ti ti-arrow-left" aria-hidden="true"></i>回到程式應用</a></div>
+  </main>
+  <footer>© 2026 Wun Pan</footer>
+
+  <script>
+    var classroomImgs = [
+      { img: "../images/smile.jpg", label: "學生開心微笑" },
+      { img: "../images/confused.jpg", label: "學生疑惑皺眉" },
+      { img: "../images/surprised.jpg", label: "學生驚訝張嘴" },
+      { img: "../images/distracted.jpg", label: "學生分心游移" },
+      { img: "../images/neutral.jpg", label: "學生表情平靜" }
+    ];
+    classroomImgs.forEach(function (c) { var i = new Image(); i.src = c.img; });
+
+    function esc(s) {
+      return s.replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function simulateSpeech() {
+      var feedbackBox = document.getElementById("feedback");
+      var SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+      if (!SR) {
+        feedbackBox.textContent = "這個瀏覽器不支援語音辨識，請使用 Chrome。";
+        return;
+      }
+      feedbackBox.textContent = "系統聆聽中，請說話...";
+
+      var recognition = new SR();
+      recognition.lang = "zh-TW";
+      recognition.interimResults = false;
+      recognition.maxAlternatives = 1;
+      recognition.start();
+
+      recognition.onresult = function (event) {
+        var transcript = event.results[0][0].transcript;
+        var selected = classroomImgs[4];
+
+        if (transcript.includes("很好") || transcript.includes("你可以") || transcript.includes("沒關係")) {
+          selected = classroomImgs[0];
+        } else if (transcript.endsWith("嗎") || transcript.includes("是不是") || transcript.includes("知道")) {
+          selected = classroomImgs[1];
+        } else if (transcript.includes("注意") || transcript.includes("記住") || transcript.includes("哇")) {
+          selected = classroomImgs[2];
+        } else if (transcript.length > 30) {
+          selected = classroomImgs[3];
+        }
+        document.getElementById("classroom").src = selected.img;
+
+        feedbackBox.innerHTML = "你說的是：「<strong>" + esc(transcript) + "</strong>」<br>模擬學生反應：" + selected.label + "<br>";
+        if (transcript.length > 25) {
+          feedbackBox.innerHTML += "建議：語句稍長，可嘗試分段講解或加入肢體提示。";
+        } else if (transcript.includes("沒關係") || transcript.includes("你可以")) {
+          feedbackBox.innerHTML += "語氣鼓勵，能有效提升學生參與感！";
+        } else {
+          feedbackBox.innerHTML += "建議加入引導提問，提升學生理解與互動。";
+        }
+      };
+
+      recognition.onerror = function () {
+        feedbackBox.textContent = "語音辨識失敗，請使用 Chrome 並允許使用麥克風。";
+      };
+    }
+    document.getElementById("start-speech").addEventListener("click", simulateSpeech);
+  </script>
+</body>
+</html>

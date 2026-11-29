@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>人臉偵測與五官定位繪製 | Wun Pan</title><meta name="robots" content="noindex, nofollow"><meta name="description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:type" content="website"><meta property="og:title" content="人臉偵測與五官定位繪製 | Wun Pan"><meta property="og:description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:url" content="https://wun0109.github.io/pages/AI05X_face_detection.html"><meta property="og:image" content="https://wun0109.github.io/images/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5bd8'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.17.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../project.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="code.html"><i class="ti ti-arrow-left" aria-hidden="true"></i> 程式應用</a>
+    <a class="back" href="../index.html">Wun Pan</a>
+  </header>
+
+  <main class="project-main">
+    <div class="panel project-hero">
+      <p class="project-eyebrow">AI05X</p>
+      <h1 class="project-title">人臉偵測與五官定位繪製</h1>
+      <p class="project-description">用 MediaPipe 即時偵測人臉，標出五官位置並做出卡通眼睛效果。</p>
+      <div class="project-meta">
+        <div class="project-meta-item"><b>技術工具</b><span>Python、MediaPipe、OpenCV</span></div>
+        <div class="project-meta-item"><b>應用情境</b><span>人臉辨識前處理、互動式臉部特效、教育用途的關鍵點標註</span></div>
+      </div>
+    </div>
+
+    <section class="project-section">
+      <h2><i class="ti ti-info-circle" aria-hidden="true"></i>功能簡介</h2>
+      <p>本作品透過 MediaPipe 的 FaceDetection 模組，實作即時臉部偵測與定位。初步畫出人臉框架後，進一步延伸以繪製「左右眼」、「鼻尖」、「嘴巴」、「雙耳」等五官位置，達成基礎視覺互動特效。</p>
+    </section>
+
+    <section class="project-section">
+      <h2><i class="ti ti-photo" aria-hidden="true"></i>成果展示</h2>
+      <figure class="project-image">
+        <img src="../images/face_demo.JPG" alt="人臉偵測與繪製示意圖">
+        <figcaption>展示畫面：畫出人臉框與眼睛、鼻子、嘴巴等關鍵部位，強化視覺理解</figcaption>
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2><i class="ti ti-code" aria-hidden="true"></i>程式碼片段</h2>
+      <div class="project-code">
+        <button class="btn project-copy" type="button" data-copy>複製</button>
+        <details open>
+          <summary>AI05X｜臉部特徵視覺化 + 卡通眼睛效果</summary>
+<pre><code>import cv2
+import mediapipe as mp
+
+face_detection = mp.solutions.face_detection.FaceDetection(model_selection=0, min_detection_confidence=0.5)
+cap = cv2.VideoCapture(0)
+
+while cap.isOpened():
+    success, image = cap.read()
+    h, w = image.shape[:2]
+    imgrgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    results = face_detection.process(imgrgb)
+
+    if results.detections:
+        for detection in results.detections:
+            mp.solutions.drawing_utils.draw_detection(image, detection)
+            s = detection.location_data.relative_bounding_box
+            eye = int(s.width * w * 0.1)
+
+            keypoints = detection.location_data.relative_keypoints
+            ax, ay = int(keypoints[0].x * w), int(keypoints[0].y * h)  # left eye
+            bx, by = int(keypoints[1].x * w), int(keypoints[1].y * h)  # right eye
+
+            # Draw white eyeballs
+            cv2.circle(image, (ax, ay), eye + 10, (255, 255, 255), -1)
+            cv2.circle(image, (bx, by), eye + 10, (255, 255, 255), -1)
+            # Draw black pupils
+            cv2.circle(image, (ax, ay), eye, (0, 0, 0), -1)
+            cv2.circle(image, (bx, by), eye, (0, 0, 0), -1)
+
+            # Draw other keypoints
+            cx, cy = int(keypoints[2].x * w), int(keypoints[2].y * h)  # nose tip
+            dx, dy = int(keypoints[3].x * w), int(keypoints[3].y * h)  # mouth
+            ex, ey = int(keypoints[4].x * w), int(keypoints[4].y * h)  # left ear
+            fx, fy = int(keypoints[5].x * w), int(keypoints[5].y * h)  # right ear
+
+            cv2.circle(image, (cx, cy), 5, (0, 255, 0), -1)  # nose tip
+            cv2.circle(image, (dx, dy), 5, (0, 0, 255), -1)  # mouth
+            cv2.circle(image, (ex, ey), 5, (255, 0, 255), -1)  # left ear
+            cv2.circle(image, (fx, fy), 5, (255, 0, 255), -1)  # right ear
+
+    cv2.imshow('M11505005_face2', image)
+    if cv2.waitKey(5) &amp; 0xFF == 27:
+        break
+cap.release()
+cv2.destroyAllWindows()</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <div class="project-footer"><a class="btn" href="code.html"><i class="ti ti-arrow-left" aria-hidden="true"></i>回到程式應用</a></div>
+  </main>
+  <footer>© 2026 Wun Pan</footer>
+</body>
+</html>

@@ -1,0 +1,260 @@
+
+<!DOCTYPE html>
+<html lang="zh-Hant">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <title>即時交通影像串流展示 | Wun Pan</title><meta name="robots" content="noindex, nofollow"><meta name="description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:type" content="website"><meta property="og:title" content="即時交通影像串流展示 | Wun Pan"><meta property="og:description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:url" content="https://wun0109.github.io/pages/AI021_CV1.html"><meta property="og:image" content="https://wun0109.github.io/images/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5bd8'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+
+  <!-- Tabler Icons -->
+  <link rel="stylesheet"
+    href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.17.0/dist/tabler-icons.min.css">
+
+  <!-- 首頁共用樣式 -->
+  <link rel="stylesheet" href="../style.css">
+
+
+</head>
+
+<body>
+
+  <!-- 導覽列：與首頁完全一致 -->
+  <header>
+
+    <a class="brand" href="../index.html#top">
+      Wun Pan
+    </a>
+
+    <nav>
+      <a href="../index.html#about">
+        <i class="ti ti-user" aria-hidden="true"></i>關於
+      </a>
+
+      <a href="../index.html#experience">
+        <i class="ti ti-briefcase" aria-hidden="true"></i>經歷
+      </a>
+
+      <a href="../index.html#projects">
+        <i class="ti ti-folder" aria-hidden="true"></i>作品
+      </a>
+
+      <a href="../index.html#more">
+        <i class="ti ti-code" aria-hidden="true"></i>延伸
+      </a>
+
+      <a href="../index.html#contact">
+        <i class="ti ti-mail" aria-hidden="true"></i>聯絡
+      </a>
+    </nav>
+
+  </header>
+
+
+  <main id="top" class="project-main">
+
+    <!-- 作品標題 -->
+    <div class="panel project-hero">
+
+      <p class="project-eyebrow">
+        PROGRAMMING PROJECT / AI021
+      </p>
+
+      <h1 class="project-title">
+        即時交通影像串流展示
+      </h1>
+
+      <p class="project-description">
+        使用 Python 與 OpenCV 串流讀取交通部高公局的監視器即時影像，
+        展示即時影像擷取與視訊顯示的應用。
+      </p>
+
+      <div class="actions">
+        <a class="btn" href="code.html">
+          <i class="ti ti-arrow-left"></i>
+          返回程式作品
+        </a>
+      </div>
+
+    </div>
+
+
+    <!-- 專案資訊 -->
+    <section class="project-section">
+
+      <h2>
+        <i class="ti ti-info-circle" aria-hidden="true"></i>
+        專案資訊
+      </h2>
+
+      <div class="project-meta">
+
+        <div class="project-meta-item">
+          <b>
+            <i class="ti ti-tool"></i>
+            技術工具
+          </b>
+          <span>Python、OpenCV</span>
+        </div>
+
+        <div class="project-meta-item">
+          <b>
+            <i class="ti ti-target"></i>
+            應用情境
+          </b>
+          <span>串流視訊顯示、交通監控、遠端攝影機畫面整合</span>
+        </div>
+
+      </div>
+
+    </section>
+
+
+    <!-- 功能簡介 -->
+    <section class="project-section">
+
+      <h2>
+        <i class="ti ti-file-description" aria-hidden="true"></i>
+        功能簡介
+      </h2>
+
+      <p>
+        本程式使用 OpenCV 串流讀取交通部高公局的監視器即時影像，
+        並即時顯示畫面。此應用常見於交通監控、災害視訊整合與
+        AI 視覺分析等場景。
+      </p>
+
+    </section>
+
+
+    <!-- 介面截圖 -->
+    <section class="project-section">
+
+      <h2>
+        <i class="ti ti-photo" aria-hidden="true"></i>
+        介面截圖
+      </h2>
+
+      <figure class="project-image">
+
+        <img
+          src="../images/traffic_stream_demo.png"
+          alt="即時交通串流畫面示意圖"
+          loading="lazy"
+        >
+
+        <figcaption>
+          範例畫面：成功連線後，會即時顯示來自高公局的監視器影像
+        </figcaption>
+
+      </figure>
+
+    </section>
+
+
+    <!-- 程式碼片段 -->
+    <section class="project-section">
+
+      <h2>
+        <i class="ti ti-code" aria-hidden="true"></i>
+        程式碼片段
+      </h2>
+
+      <div class="project-code">
+
+        <button
+          class="btn project-copy"
+          type="button"
+          onclick="copyCode(this)"
+        >
+          <i class="ti ti-copy"></i>
+          複製
+        </button>
+
+        <details open>
+
+          <summary>
+            AI021｜即時交通影像串流
+          </summary>
+
+          <pre><code>import cv2
+
+# 串流來源可改為攝影機、影片或高公局監視器
+cap = cv2.VideoCapture("https://cctvn.freeway.gov.tw/abs2mjpg/bmjpg?camera=13380")
+
+if not cap.isOpened():
+    print("⚠️ 串流來源無法開啟，請檢查網路或 URL")
+    exit()
+
+while True:
+    success, frame = cap.read()
+    if not success:
+        print("⚠️ 無法取得影像畫面")
+        break
+
+    cv2.imshow("AI021 - 即時交通影像", frame)
+
+    if cv2.waitKey(1) & 0xFF == 27:  # 按下 ESC 鍵離開
+        break
+
+cap.release()
+cv2.destroyAllWindows()</code></pre>
+
+        </details>
+
+      </div>
+
+    </section>
+
+
+    <!-- 返回作品集 -->
+    <div class="project-footer">
+
+      <a class="btn" href="code.html">
+        <i class="ti ti-arrow-left"></i>
+        回到程式作品總覽
+      </a>
+
+    </div>
+
+  </main>
+
+
+  <footer>
+    © 2026 Wun Pan
+  </footer>
+
+
+  <!-- 複製程式碼功能 -->
+  <script>
+
+    function copyCode(button) {
+
+      const codeBlock = button.parentElement.querySelector('code');
+      const text = codeBlock.innerText;
+
+      navigator.clipboard.writeText(text).then(() => {
+
+        button.innerHTML =
+          '<i class="ti ti-check"></i> 已複製';
+
+        setTimeout(() => {
+
+          button.innerHTML =
+            '<i class="ti ti-copy"></i> 複製';
+
+        }, 1500);
+
+      }).catch(() => {
+
+        alert('複製失敗，請手動選取程式碼。');
+
+      });
+
+    }
+
+  </script>
+
+</body>
+</html>

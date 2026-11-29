@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Streamlit 串流展示 × AI 即時辨識 | Wun Pan</title><meta name="robots" content="noindex, nofollow"><meta name="description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:type" content="website"><meta property="og:title" content="Streamlit 串流展示 × AI 即時辨識 | Wun Pan"><meta property="og:description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:url" content="https://wun0109.github.io/pages/AI10X_streamlit.html"><meta property="og:image" content="https://wun0109.github.io/images/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5bd8'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.17.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../project.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="code.html"><i class="ti ti-arrow-left" aria-hidden="true"></i> 程式應用</a>
+    <a class="back" href="../index.html">Wun Pan</a>
+  </header>
+
+  <main class="project-main">
+    <div class="panel project-hero">
+      <p class="project-eyebrow">AI10X</p>
+      <h1 class="project-title">Streamlit 串流展示 × AI 即時辨識</h1>
+      <p class="project-description">用 Streamlit 做網頁端即時攝影機與 YouTube 串流物件偵測。</p>
+      <div class="project-meta">
+        <div class="project-meta-item"><b>技術工具</b><span>Python、Streamlit、MediaPipe、YouTube 串流、即時影像辨識</span></div>
+        <div class="project-meta-item"><b>應用情境</b><span>快速部署的電腦視覺網頁應用、遠端直播分析、圖像串流展示</span></div>
+      </div>
+    </div>
+
+    <section class="project-section">
+      <h2><i class="ti ti-info-circle" aria-hidden="true"></i>功能簡介</h2>
+      <p><strong>AI101_st1｜即時攝影畫面串流介面：</strong>利用 Streamlit 搭配 OpenCV 實現網頁端即時攝影機畫面顯示，適用於遠端監控、互動展示與原型設計。</p>
+      <p><strong>AI102_st2｜YouTube 串流影片物件偵測：</strong>整合 yt_dlp 串流擷取與 MediaPipe 模型，在網頁即時辨識直播影片中的物件，可應用於轉播分析與智慧監看。</p>
+    </section>
+
+    <section class="project-section">
+      <h2><i class="ti ti-photo" aria-hidden="true"></i>成果展示</h2>
+      <figure class="project-image">
+        <img src="../images/W5P4.jpg" alt="AI102 Streamlit 串流辨識畫面">
+        <figcaption>AI102 透過 Streamlit 即時顯示 YouTube 串流畫面並進行物件偵測與標記</figcaption>
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2><i class="ti ti-code" aria-hidden="true"></i>程式碼片段</h2>
+      <div class="project-code">
+        <button class="btn project-copy" type="button" data-copy>複製</button>
+        <details open>
+          <summary>AI101｜Streamlit 直播畫面顯示</summary>
+<pre><code>import cv2
+import streamlit as st
+
+cap = cv2.VideoCapture(0)
+
+st.title('Streamlit + CV2')
+run = st.checkbox('Run')
+FRAME_WINDOW = st.image([])
+
+while run:
+    success, frame = cap.read()
+    FRAME_WINDOW.image(frame, channels='BGR')
+
+cap.release()</code></pre>
+        </details>
+      </div>
+      <div class="project-code">
+        <button class="btn project-copy" type="button" data-copy>複製</button>
+        <details>
+          <summary>AI102｜YouTube 串流 × MediaPipe 物件偵測</summary>
+<pre><code>import cv2
+import streamlit as st
+import yt_dlp
+import mediapipe as mp
+
+base_options = mp.tasks.BaseOptions('models/efficientdet_lite0.tflite')
+options = mp.tasks.vision.ObjectDetectorOptions(base_options, score_threshold=0.2)
+detector = mp.tasks.vision.ObjectDetector.create_from_options(options)
+
+video_url = "https://www.youtube.com/live/2lVMTs_Fj0M?si=f0NLsMzwxid1-teK"
+ydl_opts = {'format': 'best', 'quiet': True}
+with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+    info_dict = ydl.extract_info(video_url, download=False)
+stream_url = info_dict['url']
+
+cap = cv2.VideoCapture(stream_url)
+
+st.title('Streamlit + CV2')
+run = st.checkbox('Run')
+FRAME_WINDOW = st.image([])
+
+while run:
+    success, image = cap.read()
+    image = cv2.resize(image, (600, 360))
+    image_mp = mp.Image(mp.ImageFormat.SRGB, image)
+    detection_result = detector.detect(image_mp)
+    for detection in detection_result.detections:
+        bbox = detection.bounding_box
+        cv2.rectangle(image, (bbox.origin_x, bbox.origin_y),
+                      (bbox.origin_x + bbox.width, bbox.origin_y + bbox.height), (100, 200, 0), 1)
+        category = detection.categories[0]
+        result_text = category.category_name + ' (' + str(round(category.score, 2)) + ')'
+        cv2.putText(image, result_text, (10 + bbox.origin_x, 20 + bbox.origin_y),
+                    1, 1, (255, 255, 255), 1)
+    FRAME_WINDOW.image(image, channels='BGR')
+
+cap.release()</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <div class="project-footer"><a class="btn" href="code.html"><i class="ti ti-arrow-left" aria-hidden="true"></i>回到程式應用</a></div>
+  </main>
+  <footer>© 2026 Wun Pan</footer>
+</body>
+</html>

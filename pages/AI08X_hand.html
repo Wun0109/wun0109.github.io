@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>手部追蹤 × 指尖互動小遊戲 | Wun Pan</title><meta name="robots" content="noindex, nofollow"><meta name="description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:type" content="website"><meta property="og:title" content="手部追蹤 × 指尖互動小遊戲 | Wun Pan"><meta property="og:description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:url" content="https://wun0109.github.io/pages/AI08X_hand.html"><meta property="og:image" content="https://wun0109.github.io/images/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5bd8'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.17.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../project.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="code.html"><i class="ti ti-arrow-left" aria-hidden="true"></i> 程式應用</a>
+    <a class="back" href="../index.html">Wun Pan</a>
+  </header>
+
+  <main class="project-main">
+    <div class="panel project-hero">
+      <p class="project-eyebrow">AI08X</p>
+      <h1 class="project-title">手部追蹤 × 指尖互動小遊戲</h1>
+      <p class="project-description">用 MediaPipe Hands 追蹤雙手 21 個節點，並做出指尖碰方塊的互動遊戲。</p>
+      <div class="project-meta">
+        <div class="project-meta-item"><b>技術工具</b><span>MediaPipe Hands、DrawingUtils、手指節點擷取、觸碰邏輯與亂數互動</span></div>
+        <div class="project-meta-item"><b>應用情境</b><span>人體動作辨識、人機互動遊戲、觸控區域設計與控制應用</span></div>
+      </div>
+    </div>
+
+    <section class="project-section">
+      <h2><i class="ti ti-info-circle" aria-hidden="true"></i>功能簡介</h2>
+      <p>本專案運用 MediaPipe Hands 技術，實作即時手部偵測與互動應用。首先透過手部關鍵點模型，精準擷取雙手 21 個節點位置並即時繪製骨架，建立穩定的追蹤基礎；進一步結合食指指尖的座標運算，設計出簡易「<strong>指尖碰方塊</strong>」互動遊戲，讓使用者能以手勢直接與畫面元素進行碰觸與反應互動。此技術具備延伸潛力，可應用於人機介面控制、復健輔助訓練、互動藝術裝置與教育類遊戲等多元情境。</p>
+    </section>
+
+    <section class="project-section">
+      <h2><i class="ti ti-photo" aria-hidden="true"></i>成果展示</h2>
+      <figure class="project-image">
+        <img src="../images/W4P1.jpg" alt="AI081 視覺畫面">
+        <figcaption>基本手勢偵測，標示掌節連線與節點</figcaption>
+      </figure>
+      <figure class="project-image">
+        <img src="../images/W4P2.jpg" alt="AI082 遊戲互動">
+        <figcaption>建立隨機方塊區域，使用食指頂端進行觸碰辨識</figcaption>
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2><i class="ti ti-code" aria-hidden="true"></i>程式碼片段</h2>
+      <div class="project-code">
+        <button class="btn project-copy" type="button" data-copy>複製</button>
+        <details open>
+          <summary>AI081｜基本手部偵測與繪製</summary>
+<pre><code># AI081_hand1.py
+import cv2
+import mediapipe as mp
+
+mpd = mp.solutions.drawing_utils
+lm_style=mp.solutions.drawing_styles.get_default_hand_landmarks_style()
+conn_style=mp.solutions.drawing_styles.get_default_hand_connections_style()
+mphc = mp.solutions.hands.HAND_CONNECTIONS
+hands = mp.solutions.hands.Hands(model_complexity=0,  max_num_hands=2)
+
+cap = cv2.VideoCapture(0)
+while cap.isOpened():
+    success, image = cap.read()
+    imgrgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    results = hands.process(imgrgb)
+    if results.multi_hand_landmarks:
+        for h_landmarks in results.multi_hand_landmarks:
+            mpd.draw_landmarks(image, h_landmarks, mphc, lm_style, conn_style)
+    cv2.imshow('M10515005_hand1', image)
+    if cv2.waitKey(5) &amp; 0xFF == 27:
+        break
+cap.release()
+cv2.destroyAllWindows()</code></pre>
+        </details>
+      </div>
+      <div class="project-code">
+        <button class="btn project-copy" type="button" data-copy>複製</button>
+        <details>
+          <summary>AI082｜指尖碰方塊互動遊戲</summary>
+<pre><code># AI082_hand2.py
+import cv2
+import mediapipe as mp
+import random
+
+mpd = mp.solutions.drawing_utils
+lm_style = mp.solutions.drawing_styles.get_default_hand_landmarks_style()
+conn_style = mp.solutions.drawing_styles.get_default_hand_connections_style()
+mphc = mp.solutions.hands.HAND_CONNECTIONS
+hands = mp.solutions.hands.Hands(model_complexity=0, max_num_hands=2)
+
+cap = cv2.VideoCapture(0)
+run = True
+while cap.isOpened():
+    success, image = cap.read()
+    img = cv2.resize(image, (640, 420))
+    w, h = (img.shape[1], img.shape[0])
+    imgrgb = cv2.cvtColor(img, cv2.COLOR_BGR2RGB)
+    if run:
+        run = False
+        rx = random.randint(10, w - 80)
+        ry = random.randint(10, h - 80)
+    results = hands.process(imgrgb)
+    if results.multi_hand_landmarks:
+        for h_landmarks in results.multi_hand_landmarks:
+            mpd.draw_landmarks(img, h_landmarks, mphc, lm_style, conn_style)
+            x = h_landmarks.landmark[8].x * w
+            y = h_landmarks.landmark[8].y * h
+            if x &gt; rx and x &lt; (rx + 80) and y &gt; ry and y &lt; (ry + 80):
+                run = True
+    cv2.rectangle(img, (rx, ry), (rx + 80, ry + 80), (0, 0, 255), 5)
+    cv2.imshow('B11108029_hand2', cv2.flip(img, 1))
+    if cv2.waitKey(5) &amp; 0xFF == 27:
+        break
+cap.release()
+cv2.destroyAllWindows()</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <div class="project-footer"><a class="btn" href="code.html"><i class="ti ti-arrow-left" aria-hidden="true"></i>回到程式應用</a></div>
+  </main>
+  <footer>© 2026 Wun Pan</footer>
+</body>
+</html>

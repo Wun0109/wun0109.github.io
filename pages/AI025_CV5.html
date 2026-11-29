@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>攝影機即時擷取 × 截圖儲存 | Wun Pan</title><meta name="robots" content="noindex, nofollow"><meta name="description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:type" content="website"><meta property="og:title" content="攝影機即時擷取 × 截圖儲存 | Wun Pan"><meta property="og:description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:url" content="https://wun0109.github.io/pages/AI025_CV5.html"><meta property="og:image" content="https://wun0109.github.io/images/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5bd8'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.17.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../project.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="code.html"><i class="ti ti-arrow-left" aria-hidden="true"></i> 程式應用</a>
+    <a class="back" href="../index.html">Wun Pan</a>
+  </header>
+
+  <main class="project-main">
+    <div class="panel project-hero">
+      <p class="project-eyebrow">AI025</p>
+      <h1 class="project-title">攝影機即時擷取 × 截圖儲存</h1>
+      <p class="project-description">擷取本機攝影機畫面即時顯示，並可按鍵截圖儲存。</p>
+      <div class="project-meta">
+        <div class="project-meta-item"><b>技術工具</b><span>Python、OpenCV、時間戳套件、os 模組</span></div>
+        <div class="project-meta-item"><b>應用情境</b><span>電腦攝影機串接、即時影像擷取、按鍵快速拍照與存檔</span></div>
+      </div>
+    </div>
+
+    <section class="project-section">
+      <h2><i class="ti ti-info-circle" aria-hidden="true"></i>功能簡介</h2>
+      <p>本程式使用 OpenCV 擷取本機攝影機畫面，並提供即時顯示與按鍵截圖儲存功能。使用者按下數字鍵 <strong>0</strong> 即可將畫面存為圖片，並自動命名為當前時間。</p>
+    </section>
+
+    <section class="project-section">
+      <h2><i class="ti ti-photo" aria-hidden="true"></i>成果展示</h2>
+      <figure class="project-image">
+        <img src="../images/camera_demo.jpg" alt="即時畫面預覽">
+        <figcaption>即時預覽：攝影機畫面會即時顯示在螢幕上</figcaption>
+      </figure>
+      <figure class="project-image">
+        <img src="../images/saved_photo_example.png" alt="儲存圖片示意">
+        <figcaption>儲存成果：按下 0 鍵後會立即儲存截圖至本機</figcaption>
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2><i class="ti ti-code" aria-hidden="true"></i>程式碼片段</h2>
+      <div class="project-code">
+        <button class="btn project-copy" type="button" data-copy>複製</button>
+        <details open>
+          <summary>AI025｜攝影機即時擷取</summary>
+<pre><code>import cv2
+from time import strftime
+import os
+
+cap = cv2.VideoCapture(0)
+while cap.isOpened():
+    success, frame = cap.read()
+    cv2.imshow('A11408001_AI025_CV5', frame)
+    keyb = cv2.waitKey(100) &amp; 0xFF
+    if keyb == 27:  # ESC 鍵離開
+        break
+    elif keyb == ord('0'):
+        systime = strftime("%H%M%S")
+        imgname = os.path.join('../pic/', systime + '.jpg')
+        cv2.imwrite(imgname, frame)
+        print("圖片已儲存：", imgname)
+
+cap.release()
+cv2.destroyAllWindows()</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <div class="project-footer"><a class="btn" href="code.html"><i class="ti ti-arrow-left" aria-hidden="true"></i>回到程式應用</a></div>
+  </main>
+  <footer>© 2026 Wun Pan</footer>
+</body>
+</html>

@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MediaPipe 物件偵測 × 多來源應用 | Wun Pan</title><meta name="robots" content="noindex, nofollow"><meta name="description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:type" content="website"><meta property="og:title" content="MediaPipe 物件偵測 × 多來源應用 | Wun Pan"><meta property="og:description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:url" content="https://wun0109.github.io/pages/AI03X_obj_detection.html"><meta property="og:image" content="https://wun0109.github.io/images/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5bd8'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.17.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../project.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="code.html"><i class="ti ti-arrow-left" aria-hidden="true"></i> 程式應用</a>
+    <a class="back" href="../index.html">Wun Pan</a>
+  </header>
+
+  <main class="project-main">
+    <div class="panel project-hero">
+      <p class="project-eyebrow">AI03X</p>
+      <h1 class="project-title">MediaPipe 物件偵測 × 多來源應用</h1>
+      <p class="project-description">整合 MediaPipe 物件偵測，處理圖片、即時攝影機與 YouTube 串流三種來源。</p>
+      <div class="project-meta">
+        <div class="project-meta-item"><b>技術工具</b><span>Python、MediaPipe Tasks、OpenCV、TFLite EfficientDet 模型</span></div>
+        <div class="project-meta-item"><b>應用情境</b><span>圖片辨識、即時攝影機偵測、YouTube 串流辨識</span></div>
+      </div>
+    </div>
+
+    <section class="project-section">
+      <h2><i class="ti ti-info-circle" aria-hidden="true"></i>功能簡介</h2>
+      <p>本作品整合 MediaPipe 的物件偵測模組，使用 EfficientDet Lite 模型，實作於三種影像來源：<strong>靜態圖片</strong>、<strong>即時攝影機</strong>、<strong>YouTube 串流</strong>。支援畫框、標示類別與信心值，可應用於監控、教學與視覺整合展示等場景。</p>
+    </section>
+
+    <section class="project-section">
+      <h2><i class="ti ti-photo" aria-hidden="true"></i>成果展示</h2>
+      <figure class="project-image">
+        <img src="../images/mediapipe_detection_demo.JPG" alt="MediaPipe 偵測示意圖">
+        <figcaption>展示畫面：成功辨識人、火車等目標，應用於攝影機、YouTube 串流等不同來源</figcaption>
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2><i class="ti ti-code" aria-hidden="true"></i>程式碼片段</h2>
+      <div class="project-code">
+        <button class="btn project-copy" type="button" data-copy>複製</button>
+        <details open>
+          <summary>AI031｜圖片辨識</summary>
+<pre><code>import cv2
+import mediapipe as mp
+base_options = mp.tasks.BaseOptions('efficientdet_lite0.tflite')
+options = mp.tasks.vision.ObjectDetectorOptions(base_options, score_threshold=0.5)
+detector = mp.tasks.vision.ObjectDetector.create_from_options(options)
+
+cap = cv2.VideoCapture('pic/cat_and_dog.jpg')
+success, image = cap.read()
+image_mp = mp.Image(mp.ImageFormat.SRGB, image)
+detection_result = detector.detect(image_mp)</code></pre>
+        </details>
+      </div>
+      <div class="project-code">
+        <button class="btn project-copy" type="button" data-copy>複製</button>
+        <details open>
+          <summary>AI032｜即時偵測</summary>
+<pre><code>import cv2
+import mediapipe as mp
+base_options = mp.tasks.BaseOptions('efficientdet_lite0.tflite')
+options = mp.tasks.vision.ObjectDetectorOptions(base_options, score_threshold=0.5)
+detector = mp.tasks.vision.ObjectDetector.create_from_options(options)
+
+cap = cv2.VideoCapture(0)
+while cap.isOpened():
+    success, image = cap.read()
+    image = cv2.resize(image, (800, 480))
+    image_mp = mp.Image(mp.ImageFormat.SRGB, image)
+    detection_result = detector.detect(image_mp)
+
+    for detection in detection_result.detections:
+        bbox = detection.bounding_box
+        category = detection.categories[0]
+        result_text = category.category_name + ' (' + str(round(category.score, 2)) + ')'
+        cv2.rectangle(image, (bbox.origin_x, bbox.origin_y),
+          (bbox.origin_x + bbox.width, bbox.origin_y + bbox.height), (0, 0, 255), 2)
+        cv2.putText(image, result_text, (10 + bbox.origin_x, 20 + bbox.origin_y),
+                1, 1, (0, 0, 255), 1)
+    cv2.imshow('Live Detection', image)
+    if cv2.waitKey(1) &amp; 0xFF == 27:
+       break
+cap.release()
+cv2.destroyAllWindows()</code></pre>
+        </details>
+      </div>
+      <div class="project-code">
+        <button class="btn project-copy" type="button" data-copy>複製</button>
+        <details open>
+          <summary>AI033｜YouTube 串流偵測</summary>
+<pre><code>import cv2
+import yt_dlp
+import mediapipe as mp
+base_options = mp.tasks.BaseOptions('efficientdet_lite0.tflite')
+options = mp.tasks.vision.ObjectDetectorOptions(base_options, score_threshold=0.2)
+detector = mp.tasks.vision.ObjectDetector.create_from_options(options)
+
+video_url = "https://www.youtube.com/watch?v=v9rQqa_VTEY"
+ydl_opts = {'format': 'best',  'quiet': True }
+with yt_dlp.YoutubeDL(ydl_opts) as ydl:
+    info_dict = ydl.extract_info(video_url, download=False)
+stream_url = info_dict['url']
+
+cap = cv2.VideoCapture(stream_url)
+while cap.isOpened():
+    success, image = cap.read()
+    image = cv2.resize(image, (600, 360))
+    image_mp = mp.Image(mp.ImageFormat.SRGB, image)
+    detection_result = detector.detect(image_mp)
+
+    for detection in detection_result.detections:
+        bbox = detection.bounding_box
+        category = detection.categories[0]
+        result_text = category.category_name + ' (' + str(round(category.score, 2)) + ')'
+        cv2.rectangle(image, (bbox.origin_x, bbox.origin_y),
+            (bbox.origin_x + bbox.width, bbox.origin_y + bbox.height), (100, 200, 0), 1)
+        cv2.putText(image, result_text, (10 + bbox.origin_x, 20 + bbox.origin_y),
+            1, 1, (255, 255, 255), 1)
+    cv2.imshow('YouTube Detection', image)</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <div class="project-footer"><a class="btn" href="code.html"><i class="ti ti-arrow-left" aria-hidden="true"></i>回到程式應用</a></div>
+  </main>
+  <footer>© 2026 Wun Pan</footer>
+</body>
+</html>

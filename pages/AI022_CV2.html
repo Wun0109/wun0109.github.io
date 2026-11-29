@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>灰階模糊與邊緣檢測拼圖 | Wun Pan</title><meta name="robots" content="noindex, nofollow"><meta name="description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:type" content="website"><meta property="og:title" content="灰階模糊與邊緣檢測拼圖 | Wun Pan"><meta property="og:description" content="Wun Pan 的程式與 AI 應用課堂作品。"><meta property="og:url" content="https://wun0109.github.io/pages/AI022_CV2.html"><meta property="og:image" content="https://wun0109.github.io/images/og.jpg"><meta name="twitter:card" content="summary_large_image"><link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%232f5bd8'/%3E%3Ctext x='32' y='44' font-size='34' font-family='Arial,sans-serif' font-weight='700' text-anchor='middle' fill='white'%3EW%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@tabler/icons-webfont@3.17.0/dist/tabler-icons.min.css">
+  <link rel="stylesheet" href="../style.css">
+  <script src="../project.js" defer></script>
+</head>
+<body>
+  <header>
+    <a class="brand" href="code.html"><i class="ti ti-arrow-left" aria-hidden="true"></i> 程式應用</a>
+    <a class="back" href="../index.html">Wun Pan</a>
+  </header>
+
+  <main class="project-main">
+    <div class="panel project-hero">
+      <p class="project-eyebrow">AI022</p>
+      <h1 class="project-title">灰階模糊與邊緣檢測拼圖</h1>
+      <p class="project-description">展示圖像處理的常見步驟，並輸出一張組合圖，方便比較處理前後的效果。</p>
+      <div class="project-meta">
+        <div class="project-meta-item"><b>技術工具</b><span>Python、OpenCV、NumPy</span></div>
+        <div class="project-meta-item"><b>應用情境</b><span>影像處理前處理流程展示與圖像視覺化輸出</span></div>
+      </div>
+    </div>
+
+    <section class="project-section">
+      <h2><i class="ti ti-info-circle" aria-hidden="true"></i>功能簡介</h2>
+      <p>此程式依序將圖像轉為灰階、做模糊處理（Gaussian Blur）與邊緣偵測（Canny），再用 NumPy 水平與垂直堆疊，輸出一張組合圖像。</p>
+    </section>
+
+    <section class="project-section">
+      <h2><i class="ti ti-photo" aria-hidden="true"></i>成果展示</h2>
+      <figure class="project-image">
+        <img src="../images/cv2_edge_stack.jpg.png" alt="影像處理堆疊拼圖示意圖">
+        <figcaption>灰階、模糊、邊緣偵測三種效果依序排列，並做兩層拼圖組合，直接比較處理差異。</figcaption>
+      </figure>
+    </section>
+
+    <section class="project-section">
+      <h2><i class="ti ti-code" aria-hidden="true"></i>程式碼片段</h2>
+      <div class="project-code">
+        <button class="btn project-copy" type="button" data-copy>複製</button>
+        <details open>
+          <summary>AI022｜灰階模糊與邊緣檢測拼圖</summary>
+<pre><code># AI022_CV2.py
+import cv2
+import numpy as np
+
+img = cv2.imread("../pic/cat_and_dog.jpg")
+img = cv2.resize(img, (320, 200))
+imgGray = cv2.cvtColor(img, cv2.COLOR_BGR2GRAY)
+imgBlur = cv2.GaussianBlur(imgGray, (7, 7), 0)
+imgCanny = cv2.Canny(img, 300, 300)
+
+imghor = np.hstack((imgGray, imgBlur, imgCanny))
+imgver = np.vstack((imghor, imghor))
+
+cv2.imshow("A11408001_AI022_all", imgver)
+cv2.waitKey(0)</code></pre>
+        </details>
+      </div>
+    </section>
+
+    <div class="project-footer"><a class="btn" href="code.html"><i class="ti ti-arrow-left" aria-hidden="true"></i>回到程式應用</a></div>
+  </main>
+  <footer>© 2026 Wun Pan</footer>
+</body>
+</html>
