@@ -261,3 +261,7 @@ img { max-width: 100%; height: auto; }
 .gantt-bar { position: absolute; top: 2px; bottom: 2px; border-radius: 999px; background: var(--blue); }
 .gantt-axis { position: relative; height: 1.4rem; margin-bottom: .8rem; font-size: .8rem; color: var(--muted); }
 .gantt-axis span { position: absolute; }
+
+.award-thumb{flex:0 0 auto;display:block;width:96px;border-radius:14px;overflow:hidden;box-shadow:var(--raise-s)}
+.award-thumb img{display:block;width:100%;height:auto}
+@media(max-width:560px){.award-thumb{width:84px}}
